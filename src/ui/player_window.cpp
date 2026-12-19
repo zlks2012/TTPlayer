@@ -6185,6 +6185,7 @@ void PlayerWindow::PrepareContextMenu(HMENU menu) {
     EnableCommand(menu, kCmdSeekForward, seekable);
     EnableCommand(menu, kCmdPlayCd, CanPlayCompactDisc());
     EnableCommand(menu, kCmdPlayUrl, true);
+    AppendOnlineRadioMenu(menu);
     // The shared menu updater enables 0x7DE8..0x7DEA only for engine state 2
     // (actively playing), even when one of those modes is already selected.
     PrepareFullscreenMenuState(menu, fullscreen_mode_);
@@ -6404,6 +6405,7 @@ bool PlayerWindow::HandleContextCommand(UINT command, HWND fullscreen_origin) {
         break;
     case kCmdPlayCd: ShowPlayCdDialog(); break;
     case kCmdPlayUrl: ShowPlayUrlDialog(); break;
+    case kCmdOnlineRadio: ShowOnlineRadioDialog(); break;
     case kCmdFileProperties:
         // FUN_00464A94 forwards to PlayLists/Files only when one of those
         // surfaces owns focus (or there is no live CPlayItem). A command from

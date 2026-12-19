@@ -506,8 +506,10 @@ private:
     void ChooseFiles(bool replace_and_play = true, HWND owner = nullptr);
     void ChooseFolder();
     void ShowPlayUrlDialog();
+    void ShowOnlineRadioDialog();
     void ShowPlayCdDialog();
     [[nodiscard]] bool CanPlayCompactDisc() const noexcept;
+    void AppendOnlineRadioMenu(HMENU menu) const;
     void ShowPlaylistLocalSearch();
     [[nodiscard]] bool ImportFiles(
         const std::vector<std::filesystem::path>& paths,

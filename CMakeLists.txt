@@ -145,6 +145,8 @@ add_library(ttplayer_core
   src/ui/directory_change_monitor.cpp
   src/ui/file_info_probe_client.cpp
   src/ui/track_metadata.cpp
+  src/ui/online_radio.cpp
+  src/ui/player_window_radio.cpp
   src/ui/player_window.cpp
   src/ui/browser_client.cpp
   src/ui/player_window_browser.cpp
@@ -898,6 +900,18 @@ target_compile_definitions(playlist_network_commands_tests PRIVATE
 target_compile_options(playlist_network_commands_tests PRIVATE
   /W4 /permissive- /EHsc /utf-8 /UNDEBUG)
 target_link_libraries(playlist_network_commands_tests PRIVATE ttplayer_core)
+
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests_online_radio/online_radio_integration_tests.cpp")
+  add_executable(online_radio_integration_tests
+    tests_online_radio/online_radio_integration_tests.cpp)
+  target_compile_definitions(online_radio_integration_tests PRIVATE
+    UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN)
+  target_compile_options(online_radio_integration_tests PRIVATE
+    /W4 /permissive- /EHsc /utf-8 /UNDEBUG)
+  target_link_libraries(online_radio_integration_tests PRIVATE ttplayer_core)
+  add_test(NAME online_radio_integration_tests COMMAND online_radio_integration_tests)
+  set_tests_properties(online_radio_integration_tests PROPERTIES TIMEOUT 60 RUN_SERIAL TRUE)
+endif()
 
 add_executable(file_info_probe_protocol_tests
   tests/file_info_probe_protocol_tests.cpp)
