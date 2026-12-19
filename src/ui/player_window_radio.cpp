@@ -7,6 +7,7 @@
 #include <commctrl.h>
 
 namespace ttplayer::ui {
+using namespace detail;
 namespace {
 
 using namespace online_radio;

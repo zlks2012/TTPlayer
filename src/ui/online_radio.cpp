@@ -12,7 +12,7 @@ namespace {
 
 constexpr std::wstring_view kHttp = L"http://";
 constexpr std::wstring_view kHttps = L"https://";
-constexpr std::wstring_view kStreamTitle = "StreamTitle='";
+constexpr std::string_view kStreamTitle = "StreamTitle='";
 
 bool HasScheme(std::wstring_view url, std::wstring_view scheme) noexcept {
     return url.size() > scheme.size() &&
